@@ -109,12 +109,12 @@ async function exercise(passed) {
     field.dispatchEvent(new w.Event("input", { bubbles: true }));
   }
   async function open(where) {
-    w = main.openDialog(
-      "chrome://messenger/content/SearchDialog.xhtml",
-      "search",
-      "chrome,dialog=no,resizable,width=1080,height=880",
-      { folder: where },
-    );
+    main.openSearchDialog(where);
+    await until(() => {
+      w = Services.wm.getMostRecentWindow("mailnews:search");
+      return w && !w.closed && w.document.readyState === "complete";
+    }, "Search Messages window");
+    w.resizeTo(1080, 880);
     await until(() => el("sp-remember") && w.gSearchTerms?.length, "search dialog");
     await wait(350);
   }
@@ -138,7 +138,11 @@ async function exercise(passed) {
   const first =
     w.gFolderDisplay.view.dbView.getMsgHdrAt(0).mime2DecodedSubject === "Project notes" ? 0 : 1;
   tree.focus();
-  tree.view.selection.select(first);
+  function select(index) {
+    if (tree.localName === "tree-view") tree.selectedIndex = index;
+    else tree.view.selection.select(index);
+  }
+  select(first);
   await until(() => el("sp-body").querySelector("table"), "HTML message");
   check(
     el("sp-body").querySelector("strong") &&
@@ -157,10 +161,14 @@ async function exercise(passed) {
     ["Proposal.pdf", "Designs.zip"].every((name) => el("sp-files").textContent.includes(name)),
     "both attachment names",
   );
+  check(
+    [...el("sp-files").querySelectorAll("span")].filter(chip => chip.textContent.includes(" · ")).length === 2,
+    "both attachment sizes",
+  );
   await wait(300);
   await IOUtils.writeUTF8(file("ready"), "ok");
   await wait(900);
-  tree.view.selection.select(1 - first);
+  select(1 - first);
   await until(
     () => el("sp-body").textContent.includes("Thursday at 10 am"),
     "plain text message",

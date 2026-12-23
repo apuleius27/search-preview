@@ -22,7 +22,7 @@ With **Remember search parameters** enabled, the add-on saves the folder URI, sc
 
 ## Automated checks
 
-The [Linux](../.github/workflows/linux.yml), [Windows](../.github/workflows/windows.yml) and [macOS](../.github/workflows/mac.yml) workflows test Betterbird and Thunderbird 153.9. Each job verifies the package, checks the client download and runs [the desktop test](../tests/desktop.py) with a fresh offline profile. The macOS workflow covers Intel and Apple silicon.
+The [Linux](../.github/workflows/linux.yml), [Windows](../.github/workflows/windows.yml) and [macOS](../.github/workflows/mac.yml) workflows test Betterbird 153.9, Thunderbird 153.9 ESR and Thunderbird 164.0a1 Daily (build 20261222103014). Each job verifies the package, checks the client download and runs [the desktop test](../tests/desktop.py) with a fresh offline profile. The macOS workflow covers Intel and Apple silicon.
 
 The test installs the exact XPI and a separate [test extension](../tests/dialog.js) in the temporary profile. It creates two synthetic messages in Local Folders and opens the actual search dialog. The test extension stays outside the product XPI. It sends no email.
 

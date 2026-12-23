@@ -1,9 +1,15 @@
 var { ExtensionCommon } = ChromeUtils.importESModule(
   "resource://gre/modules/ExtensionCommon.sys.mjs",
 );
-var { MsgHdrProcessor } = ChromeUtils.importESModule(
-  "resource:///modules/ExtensionMessages.sys.mjs",
-);
+// Thunderbird moved the message parser from resource to moz-src.
+var MsgHdrProcessor;
+try {
+  ({ MsgHdrProcessor } = ChromeUtils.importESModule(
+    "moz-src:///comm/mail/components/extensions/ExtensionMessages.sys.mjs",
+  ));
+} catch {
+  ({ MsgHdrProcessor } = ChromeUtils.importESModule("resource:///modules/ExtensionMessages.sys.mjs"));
+}
 
 // Pick a single representation of each multipart/alternative. Stop at
 // attachments, including forwarded emails, so their contents stay separate.
@@ -149,14 +155,16 @@ function showFiles(bar, files) {
   const label = d.createElementNS("http://www.w3.org/1999/xhtml", "strong");
   label.textContent = files.length === 1 ? "1 attachment" : files.length + " attachments";
   bar.append(label);
-  const messenger = Cc["@mozilla.org/messenger;1"].createInstance(Ci.nsIMessenger);
+  const formatter = MailUtils.formatFileSize
+    ? MailUtils
+    : Cc["@mozilla.org/messenger;1"].createInstance(Ci.nsIMessenger);
   for (const file of files) {
     const chip = d.createElementNS("http://www.w3.org/1999/xhtml", "span");
     const name = (file.name || file.headers.contentType.type || "Attachment").replace(
       /[\u202a-\u202e\u2066-\u2069]/g,
       "",
     );
-    const size = Number.isFinite(file.size) ? messenger.formatFileSize(file.size) : "";
+    const size = Number.isFinite(file.size) ? formatter.formatFileSize(file.size) : "";
     chip.textContent = name + (size ? "  ·  " + size : "");
     chip.title = chip.textContent + " — Open the message to access this file";
     chip.style.cssText =
@@ -501,6 +509,11 @@ function mount(w) {
   };
 }
 
+const searchDialogs = new Set([
+  "chrome://messenger/content/SearchDialog.xhtml",
+  "chrome://messenger/content/searchDialog.xhtml",
+]);
+
 var searchPreview = class extends ExtensionCommon.ExtensionAPI {
   getAPI(context) {
     return {
@@ -512,7 +525,7 @@ var searchPreview = class extends ExtensionCommon.ExtensionAPI {
           const active = new Map();
           function attach(w) {
             if (
-              w.document.documentURI !== "chrome://messenger/content/SearchDialog.xhtml" ||
+              !searchDialogs.has(w.document.documentURI) ||
               active.has(w)
             )
               return;

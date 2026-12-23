@@ -4,13 +4,15 @@
 
 **Preview emails below the results in the Search Messages window.** Open it with **Ctrl+Shift+F** on Linux and Windows or **⌘⇧F** on macOS. Select a result to see the message, highlighted matches and attachment details. Use **↑** and **↓** to move between messages.
 
-[Download version 1.0.0 (XPI)](./search-preview-pane-1.0.0.xpi?raw=true) · [Review permissions](#why-full-access) · [Build and test](docs/TESTING.md)
+[Download version 1.0.1 (XPI)](./search-preview-pane-1.0.1.xpi?raw=true) · [Review permissions](#why-full-access) · [Build and test](docs/TESTING.md)
+
+Tested on Betterbird 153.9, Thunderbird 153.9 ESR and Thunderbird 164.0a1 Daily. We also tested Thunderbird 162 on Linux.
 
 <details>
 <summary>How to install from GitHub</summary>
 
 1. Download the XPI file above.
-2. Open **Add-ons and Themes** in Betterbird or Thunderbird 153.x.
+2. Open **Add-ons and Themes** in Betterbird or Thunderbird.
 3. Click the gear icon, choose **Install Add-on From File…** and select the XPI.
 4. Review the permissions and confirm. Close and reopen **Search Messages**.
 
