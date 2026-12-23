@@ -1,4 +1,4 @@
-name: Linux search preview tests
+name: Linux Search Preview Pane tests
 on:
   push:
     branches: [main, "test/**", "fix/**"]

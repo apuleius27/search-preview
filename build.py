@@ -1,4 +1,4 @@
-"""Build Search Preview or verify the packaged XPI against this checkout."""
+"""Build Search Preview Pane or verify the packaged XPI against this checkout."""
 import argparse
 import hashlib
 import io
@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 MANIFEST = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
-XPI = ROOT / f"search-preview-{MANIFEST['version']}.xpi"
+XPI = ROOT / f"search-preview-pane-{MANIFEST['version']}.xpi"
 
 # Fixed metadata and uncompressed entries give identical bytes across platforms.
 FILES = ("icon.svg", "manifest.json", "preview.js", "schema.json", "start.js")

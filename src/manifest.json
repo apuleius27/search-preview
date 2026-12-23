@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "Search Preview",
+  "name": "Search Preview Pane",
   "description": "Preview formatted messages and see attached files inside Search Messages. Optionally remember search parameters without search values. F8 toggles the preview.",
   "version": "1.0.0",
   "browser_specific_settings": {

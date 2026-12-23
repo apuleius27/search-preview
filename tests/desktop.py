@@ -17,7 +17,7 @@ TESTS = ROOT / "tests"
 def install(profile):
     subprocess.run([sys.executable, ROOT / "build.py", "--check"], check=True)
     manifest = json.loads((ROOT / "src/manifest.json").read_text(encoding="utf-8"))
-    package = ROOT / f"search-preview-{manifest['version']}.xpi"
+    package = ROOT / f"search-preview-pane-{manifest['version']}.xpi"
     extensions = profile / "extensions"
     extensions.mkdir()
     gecko = manifest["browser_specific_settings"]["gecko"]
@@ -26,7 +26,7 @@ def install(profile):
 
     # A separate test extension supplies synthetic mail and drives the dialog.
     gecko["id"] = "search-preview-tests@local.invalid"
-    manifest["name"] = "Search Preview offline tests"
+    manifest["name"] = "Search Preview Pane offline tests"
     manifest.pop("icons", None)
     with zipfile.ZipFile(extensions / (gecko["id"] + ".xpi"), "w") as driver:
         driver.writestr("manifest.json", json.dumps(manifest))
@@ -87,5 +87,5 @@ if __name__ == "__main__":
     parser.add_argument("binary", type=Path, help="Path to the Betterbird or Thunderbird executable")
     parser.add_argument("--screenshot", type=Path, help="Capture the sample dialog on a private X display")
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="search-preview-") as directory:
+    with tempfile.TemporaryDirectory(prefix="search-preview-pane-") as directory:
         run(str(args.binary.resolve(strict=True)), Path(directory).resolve(), args.screenshot)

@@ -1,4 +1,4 @@
-name: macOS search preview tests
+name: macOS Search Preview Pane tests
 on:
   push:
     branches: [main, "test/**", "fix/**"]

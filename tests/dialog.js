@@ -92,7 +92,7 @@ async function exercise(passed) {
     () =>
       main.document.readyState === "complete" &&
       !Services.prefs.prefHasUserValue(pref + "lastSearch"),
-    "Search Preview startup",
+    "Search Preview Pane startup",
   );
   await wait(1000);
   const root = MailServices.accounts.getAccount("account1").incomingServer.rootFolder;

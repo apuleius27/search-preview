@@ -1,4 +1,4 @@
-# Build and test Search Preview
+# Build and test Search Preview Pane
 
 ## Build the XPI
 
