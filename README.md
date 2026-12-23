@@ -6,8 +6,6 @@
 
 [Download version 1.0.1 (XPI)](./search-preview-pane-1.0.1.xpi?raw=true) · [Review permissions](#why-full-access) · [Build and test](docs/TESTING.md)
 
-Tested on Betterbird 153.9, Thunderbird 153.9 ESR and Thunderbird 164.0a1 Daily. We also tested Thunderbird 162 on Linux.
-
 <details>
 <summary>How to install from GitHub</summary>
 
@@ -17,6 +15,8 @@ Tested on Betterbird 153.9, Thunderbird 153.9 ESR and Thunderbird 164.0a1 Daily.
 4. Review the permissions and confirm. Close and reopen **Search Messages**.
 
 </details>
+
+Compatible with Betterbird 153.9 and Thunderbird 153–164.
 
 ## How to use it
 
