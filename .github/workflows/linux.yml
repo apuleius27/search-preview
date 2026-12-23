@@ -1,0 +1,55 @@
+name: Linux search preview tests
+on:
+  push:
+    branches: [main, "test/**", "fix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [Betterbird, Thunderbird]
+    name: ${{ matrix.client }} / Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check JavaScript and verify the packaged XPI
+        shell: bash
+        run: |
+          node --check src/start.js
+          node --check src/preview.js
+          node --check tests/dialog.js
+          python3 build.py --check
+          python3 build.py
+          git diff --exit-code -- '*.xpi'
+      - name: Set up a private X display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libasound2t64
+      - name: Verify and extract Betterbird 153.9 ESR
+        if: matrix.client == 'Betterbird'
+        run: |
+          curl -fsSL --retry 2 https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.9.0esr-bb15.en-US.linux-x86_64.tar.xz -o bb.tar.xz
+          echo 'e00a463042cabc5b129669539302aa5ffa21b4d11705d3709e8959cd700f196e  bb.tar.xz' | sha256sum -c -
+          tar -xf bb.tar.xz
+      - name: Verify and extract Thunderbird
+        if: matrix.client == 'Thunderbird'
+        run: |
+          curl -fsSL --retry 2 https://archive.mozilla.org/pub/thunderbird/releases/153.9.0esr/linux-x86_64/en-US/thunderbird-153.9.0esr.tar.xz -o tb.tar.xz
+          echo 'a515b15ed123545d0e12f480c45896aabff8d4c61c1fc7b8afd6da9bd63a11cdc60d5cd9bfd5b942a4a9bd84e9a1a67830942527d50a911a1294fcbff7b864cd  tb.tar.xz' | sha512sum -c -
+          tar -xf tb.tar.xz
+      - name: Test the Search Messages window
+        env:
+          CLIENT: ${{ matrix.client }}
+        run: |
+          binary="${CLIENT,,}"
+          grep -Fx "Name=$CLIENT" "$binary/application.ini"
+          grep -Fx "Version=153.9.0" "$binary/application.ini"
+          xvfb-run -a -s "-screen 0 1280x980x24 -nolisten tcp" python3 -u tests/desktop.py "./$binary/$binary"

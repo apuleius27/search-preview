@@ -1,0 +1,6 @@
+[
+  {
+    "namespace": "searchPreview",
+    "functions": [{ "name": "start", "type": "function", "parameters": [] }]
+  }
+]
